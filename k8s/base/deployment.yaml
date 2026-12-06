@@ -24,15 +24,17 @@ spec:
             - configMapRef:
                 name: db-config
           env:
+            - name: DB_HOST
+              value: postgres-rw
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
-                  name: db-secret
+                  name: postgres-app
                   key: username
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: db-secret
+                  name: postgres-app
                   key: password
           startupProbe:
             httpGet:
